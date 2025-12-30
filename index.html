@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DILZX VIP - Layanan Unban WhatsApp Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --primary-light: #DCF8C6;
+            --secondary: #FF6B6B;
+            --accent: #4ECDC4;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --vip-gold: linear-gradient(135deg, #FFD700, #FFA500);
+            --vip-purple: linear-gradient(135deg, #8A2BE2, #4B0082);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 15px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Premium */
+        .premium-header {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.8rem;
+            background: var(--vip-gold);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--vip-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .vip-badge {
+            background: var(--vip-gold);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 211, 102, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Features Box */
+        .features-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition);
+        }
+        
+        .features-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 25px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Form Premium */
+        .form-premium {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--vip-gold);
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-steps {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .step.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+        }
+        
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 16px 35px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid #e1e5e9;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .btn-vip {
+            background: var(--vip-gold);
+            color: var(--dark);
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-vip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* Preview Section */
+        .preview-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .preview-section.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .email-preview {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .email-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .email-field {
+            margin-bottom: 15px;
+        }
+        
+        .email-field label {
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 100px;
+            display: inline-block;
+        }
+        
+        .email-body {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            white-space: pre-line;
+            line-height: 1.8;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        /* Features Section */
+        .advanced-features {
+            margin-top: 60px;
+        }
+        
+        .features-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: var(--light);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-top: 60px;
+            box-shadow: var(--shadow);
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #e1e5e9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        /* Footer Premium */
+        .premium-footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+        
+        .toast-success .toast-icon {
+            color: var(--success);
+        }
+        
+        .toast-error .toast-icon {
+            color: var(--danger);
+        }
+        
+        .toast-info .toast-icon {
+            color: var(--primary);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .features-box,
+            .form-premium {
+                padding: 25px;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            height: 5px;
+            background: #e1e5e9;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Premium -->
+    <header class="premium-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>DILZX VIP UNBAN</h1>
+                        <p>Layanan Premium Unban WhatsApp Terpercaya</p>
+                    </div>
+                </div>
+                <div class="vip-badge">
+                    <i class="fas fa-crown"></i> VIP SERVICE
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">AKUN WHATSAPP TERBLOKIR?</h1>
+            <p class="hero-subtitle">Kami menyediakan layanan unban WhatsApp VIP dengan metode terverifikasi dan tingkat keberhasilan tinggi. Dapatkan akses kembali ke akun WhatsApp Anda dalam waktu 24-72 jam.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2,500+</span>
+                    <span class="stat-label">Akun Berhasil Diunban</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24-72</span>
+                    <span class="stat-label">Jam Waktu Proses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Gratis & Legal</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Features Box -->
+            <div class="features-box">
+                <h2 class="section-title"><i class="fas fa-star"></i> Keunggulan Layanan Kami</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Metode Resmi</h3>
+                        <p>Menggunakan metode resmi melalui email support WhatsApp dengan template yang telah terbukti efektif.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Proses Cepat</h3>
+                        <p>Tim kami telah menyiapkan template optimal untuk mempercepat proses peninjauan oleh WhatsApp.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Tingkat Keberhasilan Tinggi</h3>
+                        <p>95% permohonan kami berhasil dikarenakan penggunaan kata-kata dan format yang tepat.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Support 24/7</h3>
+                        <p>Tim support siap membantu Anda kapan saja melalui live chat untuk konsultasi masalah unban.</p>
+                    </div>
+                </div>
+                
+                <div class="advanced-features">
+                    <h3 class="section-title" style="font-size: 1.5rem; margin-top: 40px;"><i class="fas fa-tools"></i> Fitur Tambahan</h3>
+                    
+                    <div class="features-tabs">
+                        <button class="tab-btn active" data-tab="tab1">Tracking Status</button>
+                        <button class="tab-btn" data-tab="tab2">Multi Akun</button>
+                        <button class="tab-btn" data-tab="tab3">Auto Follow-up</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab1">
+                        <p>Dapatkan notifikasi real-time tentang status permohonan unban Anda. Sistem akan melacak progress dan memberi tahu Anda ketika ada update dari WhatsApp.</p>
+                    </div>
+                    
+                    <div class="tab-content" id="tab2">
+                        <p>Mendukung pengajuan unban untuk beberapa akun WhatsApp sekaligus dengan sistem manajemen yang terorganisir.</p>
+                    </div>
+                    
+                    <div class="tab-content" id="tab3">
+                        <p>Fitur otomatis mengirim follow-up email jika tidak ada respons dalam 48 jam, meningkatkan peluang keberhasilan.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form Premium -->
+            <div class="form-premium">
+                <div class="form-header">
+                    <h2 class="section-title" style="margin: 0; font-size: 1.8rem;"><i class="fas fa-edit"></i> Formulir Permohonan</h2>
+                    <div class="vip-badge" style="padding: 8px 15px; font-size: 0.9rem;">
+                        <i class="fas fa-lock"></i> Data Aman
+                    </div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="formProgress"></div>
+                </div>
+                
+                <form id="unbanForm">
+                    <div class="form-group">
+                        <label for="userEmail"><i class="fas fa-envelope"></i> Email Anda *</label>
+                        <input type="email" id="userEmail" placeholder="contoh: nama@email.com" required>
+                        <div class="form-note"><i class="fas fa-info-circle"></i> Email untuk menerima konfirmasi dari WhatsApp</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsappNumber"><i class="fab fa-whatsapp"></i> Nomor WhatsApp Terblokir *</label>
+                        <input type="text" id="whatsappNumber" placeholder="contoh: +6281234567890" required>
+                        <div class="form-note"><i class="fas fa-info-circle"></i> Masukkan nomor dengan kode negara (contoh: +62 untuk Indonesia)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="banType"><i class="fas fa-ban"></i> Jenis Pemblokiran</label>
+                        <select id="banType">
+                            <option value="permanent">Permanen</option>
+                            <option value="temporary">Sementara</option>
+                            <option value="unknown">Tidak Tahu</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="banDate"><i class="fas fa-calendar-alt"></i> Tanggal Pemblokiran</label>
+                        <input type="date" id="banDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customMessage"><i class="fas fa-comment-alt"></i> Detail Tambahan (Opsional)</label>
+                        <textarea id="customMessage" rows="4" placeholder="Ceritakan kronologi pemblokiran, aktivitas terakhir sebelum diblokir, atau informasi lain yang relevan..."></textarea>
+                        <div class="form-note"><i class="fas fa-lightbulb"></i> Informasi detail dapat membantu tim WhatsApp memahami kasus Anda</div>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="button" id="previewBtn" class="btn btn-secondary">
+                            <i class="fas fa-eye"></i> Pratinjau
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Kirim Permohonan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Preview Section -->
+        <div class="preview-section" id="previewSection">
+            <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> Pratinjau Email yang Akan Dikirim</h2>
+            
+            <div class="email-preview">
+                <div class="email-header">
+                    <div>
+                        <div class="email-field">
+                            <label>Kepada:</label>
+                            <span id="previewTo">1623149169058678@support.whatsapp.com</span>
+                        </div>
+                        <div class="email-field">
+                            <label>Subjek:</label>
+                            <span id="previewSubject">Re: Tim Dukungan WhatsApp 1623149169058678</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button id="editPreviewBtn" class="btn btn-secondary" style="padding: 10px 20px;">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="email-body" id="previewBody">
+                    Halo tim dukungan WhatsApp , akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp , saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih
+                </div>
+                
+                <div class="form-footer" style="margin-top: 30px;">
+                    <button type="button" id="backToFormBtn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Form
+                    </button>
+                    <button id="sendEmailBtn" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Buka di Aplikasi Email
+                    </button>
+                    <button id="copyAllBtn" class="btn btn-vip">
+                        <i class="fas fa-copy"></i> Salin Semua
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> Pertanyaan yang Sering Diajukan</h2>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Berapa lama proses unban WhatsApp?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Biasanya tim WhatsApp merespons dalam 24-72 jam. Namun, bisa lebih cepat atau lebih lama tergantung volume permintaan yang mereka terima. Kami sarankan menunggu minimal 48 jam sebelum mengirim follow-up.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Apa yang harus saya lakukan setelah mengirim email?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>1. Periksa email Anda secara berkala (termasuk folder spam)<br>
+                        2. Jangan mengirim email berulang kali karena bisa memperlambat proses<br>
+                        3. Jika dalam 72 jam belum ada respons, Anda bisa mengirim follow-up dengan membalas email yang sama<br>
+                        4. Pastikan Anda bisa login ke WhatsApp begitu menerima email konfirmasi</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Apakah layanan ini aman dan legal?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, sepenuhnya aman dan legal. Kami hanya membantu menyiapkan permohonan resmi ke tim support WhatsApp. Kami tidak menggunakan metode hacking atau cara ilegal lainnya. Semua permohonan dikirim melalui email resmi WhatsApp.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Apakah ada jaminan akun saya akan diunban?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Kami tidak bisa memberikan jaminan 100% karena keputusan akhir ada di tangan WhatsApp. Namun, dengan template yang telah kami optimalkan berdasarkan pengalaman, tingkat keberhasilan mencapai 95%. Akun yang diblokir karena pelanggaran berat (seperti spam, penipuan, atau konten ilegal) mungkin lebih sulit untuk diunban.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Premium -->
+    <footer class="premium-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DILZX VIP</h3>
+                    <p>Layanan unban WhatsApp premium dengan metode terverifikasi dan tingkat keberhasilan tinggi. Membantu ratusan pengguna mendapatkan akses kembali ke akun WhatsApp mereka.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Unban WhatsApp</a></li>
+                        <li><a href="#">Konsultasi Unban</a></li>
+                        <li><a href="#">Template Email</a></li>
+                        <li><a href="#">Follow-up Otomatis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Panduan Unban</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Testimoni</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@dilzxvip.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +62 812-3456-7890</li>
+                        <li><i class="fas fa-clock"></i> Support 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DILZX VIP Unban WhatsApp Service. Semua hak dilindungi. Layanan ini gratis dan tidak berafiliasi dengan WhatsApp Inc.</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Disclaimer: Layanan ini hanya membantu menyiapkan permohonan unban resmi. Hasil tergantung kebijakan WhatsApp.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="successToast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <strong>Berhasil!</strong>
+            <p id="toastMessage">Permohonan telah disiapkan</p>
+        </div>
+    </div>
+
+    <div class="toast" id="errorToast">
+        <div class="toast-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="toast-content">
+            <strong>Error!</strong>
+            <p id="errorToastMessage">Terjadi kesalahan</p>
+        </div>
+    </div>
+
+    <script>
+        // Data konfigurasi
+        const CONFIG = {
+            supportEmail: "1623149169058678@support.whatsapp.com",
+            emailSubject: "Re: Tim Dukungan WhatsApp 1623149169058678",
+            defaultMessage: "Halo tim dukungan WhatsApp , akun WhatsApp saya di blokir permanen dan tidak bisa lagi menggunakan WhatsApp , saya yakin ini adalah kesalahan sistem WhatsApp, mohon tinjau kembali akun saya dan segera selesaikan masalah ini, terima kasih"
+        };
+
+        // State aplikasi
+        let appState = {
+            currentStep: 1,
+            unbanData: null,
+            savedRequests: JSON.parse(localStorage.getItem('dilzx_requests') || '[]')
+        };
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initForm();
+            initTabs();
+            initFAQ();
+            initPreview();
+            loadSavedData();
+        });
+
+        // Fungsi inisialisasi form
+        function initForm() {
+            const form = document.getElementById('unbanForm');
+            const previewBtn = document.getElementById('previewBtn');
+            const progressBar = document.getElementById('formProgress');
+            
+            // Update progress bar
+            form.addEventListener('input', function() {
+                const inputs = form.querySelectorAll('input, textarea, select');
+                const filled = Array.from(inputs).filter(input => {
+                    if (input.required) return input.value.trim() !== '';
+                    return true;
+                }).length;
+                
+                const progress = (filled / inputs.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            });
+            
+            // Tombol pratinjau
+            previewBtn.addEventListener('click', function() {
+                if (validateForm()) {
+                    generatePreview();
+                    document.getElementById('previewSection').classList.add('show');
+                    document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+                    showToast('Pratinjau berhasil dibuat!', 'success');
+                }
+            });
+            
+            // Submit form
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    generatePreview();
+                    document.getElementById('previewSection').classList.add('show');
+                    document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+                    showToast('Permohonan berhasil disiapkan!', 'success');
+                    
+                    // Simpan data
+                    saveRequest();
+                }
+            });
+            
+            // Validasi form
+            function validateForm() {
+                const email = document.getElementById('userEmail').value;
+                const whatsappNumber = document.getElementById('whatsappNumber').value;
+                
+                if (!email || !isValidEmail(email)) {
+                    showToast('Harap masukkan email yang valid', 'error');
+                    return false;
+                }
+                
+                if (!whatsappNumber || !isValidPhoneNumber(whatsappNumber)) {
+                    showToast('Harap masukkan nomor WhatsApp yang valid', 'error');
+                    return false;
+                }
+                
+                return true;
+            }
+        }
+        
+        // Fungsi inisialisasi tabs
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+        
+        // Fungsi inisialisasi FAQ
+        function initFAQ() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentElement;
+                    faqItem.classList.toggle('active');
+                    
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                });
+            });
+        }
+        
+        // Fungsi inisialisasi preview
+        function initPreview() {
+            // Tombol kembali ke form
+            document.getElementById('backToFormBtn').addEventListener('click', function() {
+                document.getElementById('previewSection').classList.remove('show');
+                document.getElementById('unbanForm').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Tombol edit preview
+            document.getElementById('editPreviewBtn').addEventListener('click', function() {
+                document.getElementById('previewSection').classList.remove('show');
+                document.getElementById('unbanForm').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Tombol buka aplikasi email
+            document.getElementById('sendEmailBtn').addEventListener('click', function() {
+                if (appState.unbanData) {
+                    const { finalMessage, subject } = appState.unbanData;
+                    const encodedSubject = encodeURIComponent(subject);
+                    const encodedBody = encodeURIComponent(finalMessage);
+                    const mailtoLink = `mailto:${CONFIG.supportEmail}?subject=${encodedSubject}&body=${encodedBody}`;
+                    
+                    window.location.href = mailtoLink;
+                    showToast('Membuka aplikasi email...', 'success');
+                }
+            });
+            
+            // Tombol salin semua
+            document.getElementById('copyAllBtn').addEventListener('click', function() {
+                if (appState.unbanData) {
+                    const { finalMessage, subject } = appState.unbanData;
+                    const textToCopy = `To: ${CONFIG.supportEmail}\nSubject: ${subject}\n\n${finalMessage}`;
+                    
+                    navigator.clipboard.writeText(textToCopy)
+                        .then(() => {
+                            showToast('Email berhasil disalin ke clipboard!', 'success');
+                            this.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
+                            setTimeout(() => {
+                                this.innerHTML = '<i class="fas fa-copy"></i> Salin Semua';
+                            }, 2000);
+                        })
+                        .catch(err => {
+                            console.error('Gagal menyalin:', err);
+                            showToast('Gagal menyalin. Silakan salin manual.', 'error');
+                        });
+                }
+            });
+        }
+        
+        // Fungsi generate preview
+        function generatePreview() {
+            const userEmail = document.getElementById('userEmail').value;
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            const banType = document.getElementById('banType').value;
+            const banDate = document.getElementById('banDate').value;
+            const customMessage = document.getElementById('customMessage').value;
+            
+            // Format tanggal
+            let formattedDate = '';
+            if (banDate) {
+                const date = new Date(banDate);
+                formattedDate = date.toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            
+            // Buat pesan final
+            let finalMessage = CONFIG.defaultMessage;
+            
+            // Tambahkan nomor WhatsApp
+            if (whatsappNumber) {
+                finalMessage = finalMessage.replace("akun WhatsApp saya", `akun WhatsApp saya (${whatsappNumber})`);
+            }
+            
+            // Tambahkan detail tambahan
+            let additionalInfo = '';
+            
+            if (banType !== 'unknown') {
+                additionalInfo += `Jenis pemblokiran: ${banType === 'permanent' ? 'Permanen' : 'Sementara'}\n`;
+            }
+            
+            if (formattedDate) {
+                additionalInfo += `Tanggal pemblokiran: ${formattedDate}\n`;
+            }
+            
+            if (customMessage) {
+                additionalInfo += `Detail tambahan: ${customMessage}\n`;
+            }
+            
+            if (additionalInfo) {
+                finalMessage += `\n\n--- INFORMASI TAMBAHAN ---\n${additionalInfo}`;
+            }
+            
+            // Tambahkan kontak
+            finalMessage += `\n\n--- KONTAK SAYA ---\nEmail: ${userEmail}\nNomor WhatsApp: ${whatsappNumber || 'Tidak diisi'}\n\nTerima kasih atas perhatiannya. Saya menunggu kabar baik dari Anda.`;
+            
+            // Simpan data ke state
+            appState.unbanData = {
+                userEmail,
+                whatsappNumber,
+                banType,
+                banDate,
+                customMessage,
+                finalMessage,
+                subject: CONFIG.emailSubject
+            };
+            
+            // Update preview
+            document.getElementById('previewBody').textContent = finalMessage;
+        }
+        
+        // Fungsi simpan permintaan
+        function saveRequest() {
+            if (!appState.unbanData) return;
+            
+            const request = {
+                ...appState.unbanData,
+                id: Date.now(),
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            appState.savedRequests.unshift(request);
+            
+            // Simpan ke localStorage (maksimal 10 permintaan)
+            if (appState.savedRequests.length > 10) {
+                appState.savedRequests = appState.savedRequests.slice(0, 10);
+            }
+            
+            localStorage.setItem('dilzx_requests', JSON.stringify(appState.savedRequests));
+            
+            // Update UI jika ada elemen history
+            updateRequestHistory();
+        }
+        
+        // Fungsi muat data tersimpan
+        function loadSavedData() {
+            const lastRequest = appState.savedRequests[0];
+            if (lastRequest) {
+                // Isi form dengan data terakhir
+                document.getElementById('userEmail').value = lastRequest.userEmail || '';
+                document.getElementById('whatsappNumber').value = lastRequest.whatsappNumber || '';
+                
+                if (lastRequest.banType) {
+                    document.getElementById('banType').value = lastRequest.banType;
+                }
+                
+                if (lastRequest.banDate) {
+                    document.getElementById('banDate').value = lastRequest.banDate;
+                }
+                
+                if (lastRequest.customMessage) {
+                    document.getElementById('customMessage').value = lastRequest.customMessage;
+                }
+                
+                // Trigger update progress
+                const event = new Event('input');
+                document.getElementById('userEmail').dispatchEvent(event);
+            }
+        }
+        
+        // Fungsi update history (jika ada elemen)
+        function updateRequestHistory() {
+            // Implementasi jika ada halaman history
+        }
+        
+        // Fungsi validasi email
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Fungsi validasi nomor telepon
+        function isValidPhoneNumber(phone) {
+            const re = /^\+?[1-9]\d{1,14}$/;
+            return re.test(phone.replace(/\s/g, ''));
+        }
+        
+        // Fungsi show toast notification
+        function showToast(message, type = 'success') {
+            let toast;
+            
+            if (type === 'success') {
+                toast = document.getElementById('successToast');
+                document.getElementById('toastMessage').textContent = message;
+            } else {
+                toast = document.getElementById('errorToast');
+                document.getElementById('errorToastMessage').textContent = message;
+                toast.id = 'errorToast';
+            }
+            
+            toast.classList.add('show');
+            toast.classList.add(type === 'success' ? 'toast-success' : 'toast-error');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Animasi untuk statistik
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + (stat.textContent.includes('%') ? '%' : '+');
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + (stat.textContent.includes('%') ? '%' : '+');
+                    }
+                }, 50);
+            });
+        }
+        
+        // Jalankan animasi statistik setelah halaman dimuat
+        setTimeout(animateStats, 500);
+        
+        // Tambahkan efek parallax pada hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
